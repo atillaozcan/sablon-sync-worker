@@ -56,12 +56,19 @@ async function requireAuth(request, env) {
   return null // yetkili
 }
 
-const STATUS_PAGE = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Şablon Sync</title><style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f172a;color:#e2e8f0;display:grid;place-items:center;height:100vh;margin:0}
-.card{background:#1e293b;border:1px solid #334155;border-radius:16px;padding:32px 40px;text-align:center;max-width:420px}
-h1{margin:0 0 6px;font-size:20px}.ok{color:#34d399;font-size:44px}.hint{color:#94a3b8;font-size:13px;line-height:1.5}</style>
+const statusPage = (origin) => `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Şablon Sync</title><style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f172a;color:#e2e8f0;display:grid;place-items:center;min-height:100vh;margin:0}
+.card{background:#1e293b;border:1px solid #334155;border-radius:16px;padding:28px 32px;text-align:center;max-width:480px}
+h1{margin:0 0 6px;font-size:20px}.ok{color:#34d399;font-size:44px}.hint{color:#94a3b8;font-size:13px;line-height:1.6}
+.addr{display:flex;gap:8px;margin:14px 0}
+.addr input{flex:1;background:#0f172a;border:1px solid #334155;color:#e2e8f0;border-radius:8px;padding:10px;font-size:13px}
+.addr button{background:#3884ff;color:#fff;border:0;border-radius:8px;padding:0 16px;font-weight:600;cursor:pointer;font-size:14px}
+.done{color:#34d399;font-size:12px;height:16px;font-weight:600}</style>
 <div class="card"><div class="ok">☁️✓</div><h1>Şablon Sync çalışıyor</h1>
-<p class="hint">Bu, programınızın bulut senkron sunucusudur ve sizin kendi Cloudflare hesabınızda çalışır. Verileriniz size aittir.<br><br>Bu adresi programın <b>Ayarlar → Cloud</b> ekranına yapıştırın.</p></div>`
+<p class="hint">Bu, programınızın bulut senkron sunucusudur — <b>sizin kendi Cloudflare hesabınızda</b> çalışır, veriniz size aittir.</p>
+<p class="hint" style="margin-top:14px"><b>👇 Bu adresi kopyalayın</b>, programın <b>Ayarlar → ☁️ Cloud</b> ekranındaki kutuya <b>yapıştırıp Bağlan</b>'a basın:</p>
+<div class="addr"><input id="a" readonly value="${origin}" onclick="this.select()"><button onclick="navigator.clipboard.writeText('${origin}').then(()=>{document.getElementById('d').textContent='Kopyalandı ✓'}).catch(()=>{document.getElementById('a').select();document.execCommand('copy');document.getElementById('d').textContent='Kopyalandı ✓'})">📋 Kopyala</button></div>
+<div class="done" id="d"></div></div>`
 
 export default {
   async fetch(request, env) {
@@ -73,7 +80,7 @@ export default {
       await ensureSchema(env)
 
       if (path === '/' && request.method === 'GET')
-        return new Response(STATUS_PAGE, { headers: { 'Content-Type': 'text/html; charset=utf-8', ...CORS } })
+        return new Response(statusPage(url.origin), { headers: { 'Content-Type': 'text/html; charset=utf-8', ...CORS } })
 
       if (path === '/health' && request.method === 'GET')
         return json({ ok: true, initialized: !!(await activeToken(env)), now: Date.now() })
