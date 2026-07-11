@@ -12,9 +12,9 @@ Bu, Şablon programlarının **bulut senkron** sunucusudur. **Cloudflare Worker 
 2. Aşağıdaki **Deploy** butonuna bas → Cloudflare açılır → **"Authorize"** de.
    Cloudflare, Worker + D1 veritabanını **senin hesabına** otomatik kurar.
 
-   [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/KULLANICI/sablon-sync-worker)
+   [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/atillaozcan/sablon-sync-worker)
 
-   > ⚠️ Yukarıdaki `KULLANICI/sablon-sync-worker` linkini, bu klasörü GitHub'a (public) yükledikten sonra **kendi repo adresinle** değiştir.
+   > Bu buton, kodu **senin Cloudflare hesabına** kurar (Worker + D1 + R2). Kod GitHub'da (public) durur — veri hep senin hesabında kalır.
 3. Kurulum bitince Cloudflare sana bir **adres** verir: `https://sablon-sync.<hesabın>.workers.dev`
 4. Bu adresi programda **Ayarlar → ☁️ Cloud → "Cloud'u Bağla"** kutusuna yapıştır, **Bağlan**'a bas. Program anahtarı otomatik alır. **Bitti.** ✅
 
